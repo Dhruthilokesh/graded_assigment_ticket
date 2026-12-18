@@ -1,0 +1,72 @@
+============================= test session starts ==============================
+platform linux -- Python 3.10.13, pytest-9.2.0, pluggy-1.7.0 -- /home/labuser/Downloads/SupportTicketManagement/venv/bin/python
+cachedir: .pytest_cache
+rootdir: /home/labuser/Downloads/SupportTicketManagement
+configfile: pytest.ini
+testpaths: tests
+plugins: anyio-4.16.0
+collecting ... collected 55 items
+
+tests/test_mocking.py::test_mock_get_ticket_success PASSED               [  1%]
+tests/test_mocking.py::test_mock_get_ticket_not_found PASSED             [  3%]
+tests/test_mocking.py::test_mock_post_create_ticket PASSED               [  5%]
+tests/test_mocking.py::test_mock_dependency_raises_exception PASSED      [  7%]
+tests/test_mocking.py::test_mock_failures_return_safe_500_and_log_error[post-/tickets-ticket-create-exc0-Database operation failed during ticket creation] PASSED [  9%]
+tests/test_mocking.py::test_mock_failures_return_safe_500_and_log_error[get-/tickets-None-list_for_user-exc1-Database operation failed during ticket retrieval] PASSED [ 10%]
+tests/test_mocking.py::test_mock_failures_return_safe_500_and_log_error[put-/tickets/1-ticket-update-exc2-Unexpected application exception during ticket update] PASSED [ 12%]
+tests/test_mocking.py::test_mock_failures_return_safe_500_and_log_error[delete-/tickets/1-None-delete-exc3-Unexpected application exception during ticket deletion] PASSED [ 14%]
+tests/test_mocking.py::test_database_session_failure_is_handled_without_leaking_details PASSED [ 16%]
+tests/test_mocking.py::test_mock_other_users_ticket_is_forbidden PASSED  [ 18%]
+tests/test_mocking.py::test_mock_cache_avoids_database_and_is_invalidated PASSED [ 20%]
+tests/test_tickets.py::test_user_registration PASSED                     [ 21%]
+tests/test_tickets.py::test_registration_invalid_email PASSED            [ 23%]
+tests/test_tickets.py::test_registration_missing_name_and_password_not_echoed PASSED [ 25%]
+tests/test_tickets.py::test_registration_duplicate_email PASSED          [ 27%]
+tests/test_tickets.py::test_registration_cannot_assign_admin_role PASSED [ 29%]
+tests/test_tickets.py::test_password_is_hashed_in_database PASSED        [ 30%]
+tests/test_tickets.py::test_successful_login_sets_session_cookie PASSED  [ 32%]
+tests/test_tickets.py::test_failed_login[a@example.com-WrongPassword] PASSED [ 34%]
+tests/test_tickets.py::test_failed_login[unknown@example.com-Support@123] PASSED [ 36%]
+tests/test_tickets.py::test_inactive_account_cannot_login PASSED         [ 38%]
+tests/test_tickets.py::test_ticket_creation PASSED                       [ 40%]
+tests/test_tickets.py::test_user_id_in_body_is_ignored PASSED            [ 41%]
+tests/test_tickets.py::test_retrieve_only_own_tickets PASSED             [ 43%]
+tests/test_tickets.py::test_retrieve_individual_ticket PASSED            [ 45%]
+tests/test_tickets.py::test_put_updates_ticket PASSED                    [ 47%]
+tests/test_tickets.py::test_patch_updates_only_given_fields PASSED       [ 49%]
+tests/test_tickets.py::test_patch_validation[payload0] PASSED            [ 50%]
+tests/test_tickets.py::test_patch_validation[payload1] PASSED            [ 52%]
+tests/test_tickets.py::test_patch_validation[payload2] PASSED            [ 54%]
+tests/test_tickets.py::test_patch_validation[payload3] PASSED            [ 56%]
+tests/test_tickets.py::test_user_cannot_change_status_via_patch PASSED   [ 58%]
+tests/test_tickets.py::test_delete_ticket PASSED                         [ 60%]
+tests/test_tickets.py::test_ticket_validation_errors[bad0-422] PASSED    [ 61%]
+tests/test_tickets.py::test_ticket_validation_errors[bad1-422] PASSED    [ 63%]
+tests/test_tickets.py::test_ticket_validation_errors[bad2-422] PASSED    [ 65%]
+tests/test_tickets.py::test_ticket_validation_errors[bad3-422] PASSED    [ 67%]
+tests/test_tickets.py::test_missing_ticket_returns_404 PASSED            [ 69%]
+tests/test_tickets.py::test_put_invalid_category PASSED                  [ 70%]
+tests/test_tickets.py::test_protected_endpoint_without_authentication[get-/dashboard] PASSED [ 72%]
+tests/test_tickets.py::test_protected_endpoint_without_authentication[get-/tickets] PASSED [ 74%]
+tests/test_tickets.py::test_protected_endpoint_without_authentication[get-/tickets/1] PASSED [ 76%]
+tests/test_tickets.py::test_protected_endpoint_without_authentication[get-/admin/dashboard] PASSED [ 78%]
+tests/test_tickets.py::test_cross_user_access_policy_is_403 PASSED       [ 80%]
+tests/test_tickets.py::test_normal_user_blocked_from_admin_endpoints PASSED [ 81%]
+tests/test_tickets.py::test_admin_accesses_admin_endpoints PASSED        [ 83%]
+tests/test_tickets.py::test_admin_updates_status_and_priority PASSED     [ 85%]
+tests/test_tickets.py::test_admin_can_view_and_delete_any_ticket PASSED  [ 87%]
+tests/test_tickets.py::test_admin_cannot_create_ticket_or_use_user_dashboard PASSED [ 89%]
+tests/test_tickets.py::test_user_dashboard PASSED                        [ 90%]
+tests/test_tickets.py::test_logout_then_protected_endpoint_fails PASSED  [ 92%]
+tests/test_tickets.py::test_admin_and_user_sessions_are_independent PASSED [ 94%]
+tests/test_tickets.py::test_cache_is_per_user_and_invalidated PASSED     [ 96%]
+tests/test_tickets.py::test_admin_update_invalidates_owner_cache PASSED  [ 98%]
+tests/test_tickets.py::test_log_levels_and_no_secrets PASSED             [100%]
+
+=============================== warnings summary ===============================
+venv/lib/python3.10/site-packages/fastapi/testclient.py:1
+  /home/labuser/Downloads/SupportTicketManagement/venv/lib/python3.10/site-packages/fastapi/testclient.py:1: StarletteDeprecationWarning: Using `httpx` with `starlette.testclient` is deprecated; install `httpx2` instead.
+    from starlette.testclient import TestClient as TestClient  # noqa
+
+-- Docs: https://docs.pytest.org/en/stable/how-to/capture-warnings.html
+======================== 55 passed, 1 warning in 34.35s ========================

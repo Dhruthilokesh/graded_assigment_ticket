@@ -1,0 +1,177 @@
+2026-12-18 17:32:11,415 | WARNING  | support_ticket | SESSION_SECRET_KEY not set; using a temporary random secret (sessions reset on restart)
+2026-12-18 17:32:11,526 | INFO     | support_ticket | Application started; database tables ensured
+2026-12-18 17:33:34,174 | WARNING  | support_ticket | Invalid request data: POST /register - body.name: Field required
+2026-12-18 17:43:31,900 | WARNING  | support_ticket | Unauthorized access attempt: GET /dashboard - no active session
+2026-12-18 17:44:24,399 | INFO     | support_ticket | New user registered: user_id=2 email=asha@example.com
+2026-12-18 17:44:59,393 | WARNING  | support_ticket | Registration conflict: email already registered (asha@example.com)
+2026-12-18 17:45:34,362 | INFO     | support_ticket | New user registered: user_id=3 email=mallory@example.com
+2026-12-18 17:45:54,239 | INFO     | support_ticket | New user registered: user_id=4 email=ravi@example.com
+2026-12-18 17:46:33,373 | WARNING  | support_ticket | Invalid login credentials for email=asha@example.com
+2026-12-18 17:46:58,019 | WARNING  | support_ticket | Invalid login credentials for email=unknown@example.com
+2026-12-18 17:47:17,555 | INFO     | support_ticket | User logged in successfully: user_id=2 role=user
+2026-12-18 17:47:43,213 | INFO     | support_ticket | User dashboard viewed: user_id=2
+2026-12-18 17:48:46,754 | INFO     | support_ticket | Ticket created successfully: ticket_id=1 user_id=2
+2026-12-18 17:48:55,386 | INFO     | support_ticket | Ticket created successfully: ticket_id=2 user_id=2
+2026-12-18 17:49:37,209 | WARNING  | support_ticket | Invalid request data: POST /tickets - body.title: Field required
+2026-12-18 17:50:28,689 | WARNING  | support_ticket | Invalid request data: POST /tickets - body.description: String should have at least 1 character
+2026-12-18 17:51:06,599 | INFO     | support_ticket | Ticket created successfully: ticket_id=3 user_id=2
+2026-12-18 17:51:44,503 | WARNING  | support_ticket | Invalid request data: POST /tickets - body.priority: Input should be 'Low', 'Medium' or 'High'
+2026-12-18 17:51:58,870 | INFO     | support_ticket | Tickets retrieved (database): user_id=2 count=3
+2026-12-18 17:53:22,662 | INFO     | support_ticket | Tickets retrieved (database): user_id=2 count=3
+2026-12-18 17:55:08,276 | INFO     | support_ticket | Ticket updated successfully (PUT): ticket_id=2 by user_id=2
+2026-12-18 17:55:27,475 | INFO     | support_ticket | Ticket retrieved: ticket_id=2 user_id=2
+2026-12-18 17:56:17,637 | INFO     | support_ticket | Ticket updated successfully (PATCH ['priority']): ticket_id=2 by user_id=2
+2026-12-18 17:57:57,037 | WARNING  | support_ticket | Invalid request data: PUT /tickets/2 - body.10: JSON decode error
+2026-12-18 17:58:16,970 | WARNING  | support_ticket | Ticket not found: id=9999 requested by user_id=2
+2026-12-18 17:59:15,101 | WARNING  | support_ticket | Invalid request data: PUT /tickets/9999 - body.10: JSON decode error
+2026-12-18 17:59:18,257 | WARNING  | support_ticket | Invalid request data: PUT /tickets/9999 - body.10: JSON decode error
+2026-12-18 17:59:37,698 | WARNING  | support_ticket | Ticket not found: id=9999 requested by user_id=2
+2026-12-18 18:00:13,649 | WARNING  | support_ticket | Forbidden access: normal user attempted administrator operation (user_id=2) GET /admin/dashboard
+2026-12-18 18:01:33,257 | WARNING  | support_ticket | Forbidden access: normal user attempted administrator operation (user_id=2) PATCH /admin/tickets/2
+2026-12-18 18:02:35,840 | INFO     | support_ticket | User logged out: user_id=2
+2026-12-18 18:03:29,885 | INFO     | support_ticket | User logged in successfully: user_id=4 role=user
+2026-12-18 18:19:19,716 | WARNING  | support_ticket | Forbidden access: normal user attempted administrator operation (user_id=4) PATCH /admin/tickets/2
+2026-12-18 18:20:12,134 | WARNING  | support_ticket | Forbidden access: user_id=4 attempted to access ticket 2 owned by user_id=2
+2026-12-18 18:20:56,366 | INFO     | support_ticket | User logged out: user_id=4
+2026-12-18 18:21:02,527 | INFO     | support_ticket | User logged out: user_id=None
+2026-12-18 18:21:24,851 | WARNING  | support_ticket | Unauthorized access attempt: GET /tickets - no active session
+2026-12-18 18:21:56,793 | INFO     | support_ticket | User logged in successfully: user_id=1 role=admin
+2026-12-18 18:22:13,036 | INFO     | support_ticket | Admin dashboard viewed: admin_id=1
+2026-12-18 18:22:38,004 | INFO     | support_ticket | Admin activity: admin_id=1 retrieved all users (count=4)
+2026-12-18 18:22:54,715 | INFO     | support_ticket | Admin activity: admin_id=1 retrieved all tickets (count=3)
+2026-12-18 18:23:27,606 | INFO     | support_ticket | Admin activity: administrator updated ticket status/priority: admin_id=1 ticket_id=2 changes={'status': 'In Progress'}
+2026-12-18 18:23:52,376 | WARNING  | support_ticket | Ticket not found: id=4 requested by admin_id=1
+2026-12-18 18:24:42,231 | INFO     | support_ticket | Ticket deleted: ticket_id=3 by user_id=1 role=admin
+2026-12-18 18:24:55,744 | INFO     | support_ticket | User logged out: user_id=1
+2026-12-18 18:29:07,810 | INFO     | support_ticket | Application stopped
+2026-12-18 18:29:13,513 | INFO     | support_ticket | New user registered: user_id=2 email=exc@example.com
+2026-12-18 18:29:13,874 | INFO     | support_ticket | User logged in successfully: user_id=2 role=user
+2026-12-18 18:29:13,947 | INFO     | support_ticket | Ticket created successfully: ticket_id=1 user_id=2
+2026-12-18 18:29:13,983 | ERROR    | support_ticket | Database operation failed during ticket creation: SQLAlchemyError
+Traceback (most recent call last):
+  File "/home/labuser/Downloads/SupportTicketManagement/main.py", line 120, in guarded
+    yield
+  File "/home/labuser/Downloads/SupportTicketManagement/main.py", line 190, in create_ticket
+    ticket = tickets.create(user.id, payload.model_dump())  # user_id from session only
+  File "/usr/lib/python3.10/unittest/mock.py", line 1114, in __call__
+    return self._mock_call(*args, **kwargs)
+  File "/usr/lib/python3.10/unittest/mock.py", line 1118, in _mock_call
+    return self._execute_mock_call(*args, **kwargs)
+  File "/usr/lib/python3.10/unittest/mock.py", line 1173, in _execute_mock_call
+    raise effect
+sqlalchemy.exc.SQLAlchemyError: simulated database failure
+2026-12-18 18:29:14,017 | ERROR    | support_ticket | Database operation failed during ticket retrieval: SQLAlchemyError
+Traceback (most recent call last):
+  File "/home/labuser/Downloads/SupportTicketManagement/main.py", line 120, in guarded
+    yield
+  File "/home/labuser/Downloads/SupportTicketManagement/main.py", line 205, in list_my_tickets
+    for t in tickets.list_for_user(user.id)]
+  File "/usr/lib/python3.10/unittest/mock.py", line 1114, in __call__
+    return self._mock_call(*args, **kwargs)
+  File "/usr/lib/python3.10/unittest/mock.py", line 1118, in _mock_call
+    return self._execute_mock_call(*args, **kwargs)
+  File "/usr/lib/python3.10/unittest/mock.py", line 1173, in _execute_mock_call
+    raise effect
+sqlalchemy.exc.SQLAlchemyError: simulated database failure
+2026-12-18 18:29:14,049 | ERROR    | support_ticket | Unexpected application exception during ticket update: RuntimeError
+Traceback (most recent call last):
+  File "/home/labuser/Downloads/SupportTicketManagement/main.py", line 120, in guarded
+    yield
+  File "/home/labuser/Downloads/SupportTicketManagement/main.py", line 239, in patch_ticket
+    updated = tickets.update(ticket, changes)
+  File "/usr/lib/python3.10/unittest/mock.py", line 1114, in __call__
+    return self._mock_call(*args, **kwargs)
+  File "/usr/lib/python3.10/unittest/mock.py", line 1118, in _mock_call
+    return self._execute_mock_call(*args, **kwargs)
+  File "/usr/lib/python3.10/unittest/mock.py", line 1173, in _execute_mock_call
+    raise effect
+RuntimeError: simulated unexpected failure
+2026-12-18 18:29:14,087 | ERROR    | support_ticket | Unexpected application exception during ticket deletion: RuntimeError
+Traceback (most recent call last):
+  File "/home/labuser/Downloads/SupportTicketManagement/main.py", line 120, in guarded
+    yield
+  File "/home/labuser/Downloads/SupportTicketManagement/main.py", line 252, in delete_ticket
+    tickets.delete(ticket)
+  File "/usr/lib/python3.10/unittest/mock.py", line 1114, in __call__
+    return self._mock_call(*args, **kwargs)
+  File "/usr/lib/python3.10/unittest/mock.py", line 1118, in _mock_call
+    return self._execute_mock_call(*args, **kwargs)
+  File "/usr/lib/python3.10/unittest/mock.py", line 1173, in _execute_mock_call
+    raise effect
+RuntimeError: simulated unexpected failure
+2026-12-18 18:29:14,111 | ERROR    | support_ticket | Database operation failed during ticket retrieval: SQLAlchemyError
+Traceback (most recent call last):
+  File "/home/labuser/Downloads/SupportTicketManagement/main.py", line 120, in guarded
+    yield
+  File "/home/labuser/Downloads/SupportTicketManagement/main.py", line 215, in get_ticket
+    ticket = get_ticket_or_error(tickets, ticket_id, user)
+  File "/home/labuser/Downloads/SupportTicketManagement/main.py", line 133, in get_ticket_or_error
+    ticket = tickets.get(ticket_id)
+  File "/usr/lib/python3.10/unittest/mock.py", line 1114, in __call__
+    return self._mock_call(*args, **kwargs)
+  File "/usr/lib/python3.10/unittest/mock.py", line 1118, in _mock_call
+    return self._execute_mock_call(*args, **kwargs)
+  File "/usr/lib/python3.10/unittest/mock.py", line 1173, in _execute_mock_call
+    raise effect
+sqlalchemy.exc.SQLAlchemyError: simulated mocked-dependency failure
+2026-12-18 18:29:14,121 | ERROR    | support_ticket | Unexpected application exception: GET /tickets - RuntimeError: simulated: cannot open database session
+Traceback (most recent call last):
+  File "/home/labuser/Downloads/SupportTicketManagement/venv/lib/python3.10/site-packages/starlette/middleware/errors.py", line 164, in __call__
+    await self.app(scope, receive, _send)
+  File "/home/labuser/Downloads/SupportTicketManagement/venv/lib/python3.10/site-packages/fastapi/telemetry/_asgi.py", line 151, in __call__
+    await self.app(scope, receive, send)
+  File "/home/labuser/Downloads/SupportTicketManagement/venv/lib/python3.10/site-packages/starlette/middleware/sessions.py", line 91, in __call__
+    await self.app(scope, receive, send_wrapper)
+  File "/home/labuser/Downloads/SupportTicketManagement/venv/lib/python3.10/site-packages/starlette/middleware/exceptions.py", line 63, in __call__
+    await wrap_app_handling_exceptions(self.app, conn)(scope, receive, send)
+  File "/home/labuser/Downloads/SupportTicketManagement/venv/lib/python3.10/site-packages/starlette/_exception_handler.py", line 53, in wrapped_app
+    raise exc
+  File "/home/labuser/Downloads/SupportTicketManagement/venv/lib/python3.10/site-packages/starlette/_exception_handler.py", line 42, in wrapped_app
+    await app(scope, receive, sender)
+  File "/home/labuser/Downloads/SupportTicketManagement/venv/lib/python3.10/site-packages/fastapi/middleware/asyncexitstack.py", line 18, in __call__
+    await self.app(scope, receive, send)
+  File "/home/labuser/Downloads/SupportTicketManagement/venv/lib/python3.10/site-packages/starlette/routing.py", line 676, in __call__
+    await self.middleware_stack(scope, receive, send)
+  File "/home/labuser/Downloads/SupportTicketManagement/venv/lib/python3.10/site-packages/fastapi/routing.py", line 2811, in app
+    await route.handle(scope, receive, send)
+  File "/home/labuser/Downloads/SupportTicketManagement/venv/lib/python3.10/site-packages/fastapi/routing.py", line 1330, in handle
+    await super().handle(scope, receive, send)
+  File "/home/labuser/Downloads/SupportTicketManagement/venv/lib/python3.10/site-packages/starlette/routing.py", line 282, in handle
+    await self.app(scope, receive, send)
+  File "/home/labuser/Downloads/SupportTicketManagement/venv/lib/python3.10/site-packages/fastapi/routing.py", line 166, in app
+    await wrap_app_handling_exceptions(app, request)(scope, receive, send)
+  File "/home/labuser/Downloads/SupportTicketManagement/venv/lib/python3.10/site-packages/starlette/_exception_handler.py", line 53, in wrapped_app
+    raise exc
+  File "/home/labuser/Downloads/SupportTicketManagement/venv/lib/python3.10/site-packages/starlette/_exception_handler.py", line 42, in wrapped_app
+    await app(scope, receive, sender)
+  File "/home/labuser/Downloads/SupportTicketManagement/venv/lib/python3.10/site-packages/fastapi/routing.py", line 152, in app
+    response = await f(request)
+  File "/home/labuser/Downloads/SupportTicketManagement/venv/lib/python3.10/site-packages/fastapi/routing.py", line 511, in app
+    solved_result = await solve_dependencies(
+  File "/home/labuser/Downloads/SupportTicketManagement/venv/lib/python3.10/site-packages/fastapi/dependencies/utils.py", line 697, in solve_dependencies
+    solved_result = await solve_dependencies(
+  File "/home/labuser/Downloads/SupportTicketManagement/venv/lib/python3.10/site-packages/fastapi/dependencies/utils.py", line 697, in solve_dependencies
+    solved_result = await solve_dependencies(
+  File "/home/labuser/Downloads/SupportTicketManagement/venv/lib/python3.10/site-packages/fastapi/dependencies/utils.py", line 725, in solve_dependencies
+    solved = await _solve_generator(
+  File "/home/labuser/Downloads/SupportTicketManagement/venv/lib/python3.10/site-packages/fastapi/dependencies/utils.py", line 631, in _solve_generator
+    return await stack.enter_async_context(cm)
+  File "/usr/lib/python3.10/contextlib.py", line 619, in enter_async_context
+    result = await _cm_type.__aenter__(cm)
+  File "/usr/lib/python3.10/contextlib.py", line 199, in __aenter__
+    return await anext(self.gen)
+  File "/home/labuser/Downloads/SupportTicketManagement/venv/lib/python3.10/site-packages/fastapi/concurrency.py", line 30, in contextmanager_in_threadpool
+    value = await run_in_threadpool(cm.__enter__)
+  File "/home/labuser/Downloads/SupportTicketManagement/venv/lib/python3.10/site-packages/starlette/concurrency.py", line 34, in run_in_threadpool
+    return await anyio.to_thread.run_sync(func)
+  File "/home/labuser/Downloads/SupportTicketManagement/venv/lib/python3.10/site-packages/anyio/to_thread.py", line 65, in run_sync
+    return await get_async_backend().run_sync_in_worker_thread(
+  File "/home/labuser/Downloads/SupportTicketManagement/venv/lib/python3.10/site-packages/anyio/_backends/_asyncio.py", line 2779, in run_sync_in_worker_thread
+    return await future
+  File "/home/labuser/Downloads/SupportTicketManagement/venv/lib/python3.10/site-packages/anyio/_backends/_asyncio.py", line 1124, in run
+    result = context.run(func, *args)
+  File "/usr/lib/python3.10/contextlib.py", line 135, in __enter__
+    return next(self.gen)
+  File "/home/labuser/Downloads/SupportTicketManagement/run_scenarios.py", line 180, in broken_db
+    raise RuntimeError("simulated: cannot open database session")
+RuntimeError: simulated: cannot open database session
